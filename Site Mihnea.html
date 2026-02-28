@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Mihnea - Automatizări AI & Web Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #030303;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        section {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #00ff88, #00cc66);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #aaaaaa;
+            max-width: 600px;
+            line-height: 1.8;
+            animation: fadeIn 2s ease;
+        }
+
+        .btn {
+            margin-top: 40px;
+            padding: 15px 40px;
+            background: linear-gradient(90deg, #00ff88, #00cc66);
+            color: #030303;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-block;
+            animation: fadeIn 2.5s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px #00ff8888;
+        }
+
+        /* SERVICII */
+        .servicii {
+            padding: 80px 20px;
+            text-align: center;
+            background-color: #0a0a0a;
+        }
+
+        .servicii h2 {
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #00ff88;
+        }
+
+        .carduri {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #0f0f0f;
+            border: 1px solid #00ff8833;
+            border-radius: 16px;
+            padding: 40px 30px;
+            width: 250px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px #00ff8844;
+        }
+
+        .card .icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #00ff88;
+        }
+
+        .card p {
+            color: #888888;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* DESPRE MINE */
+        .despre {
+            padding: 80px 20px;
+            background: #050505;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .despre-text {
+            max-width: 550px;
+        }
+
+        .despre-text h2 {
+            font-size: 36px;
+            color: #00ff88;
+            margin-bottom: 20px;
+        }
+
+        .despre-text p {
+            color: #aaaaaa;
+            font-size: 17px;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .despre-text span {
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        .despre-card {
+            background: #0f0f0f;
+            border: 1px solid #00ff8833;
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            width: 220px;
+        }
+
+        .despre-card .icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .despre-card h3 {
+            color: #00ff88;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .despre-card p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* STATISTICI */
+        .statistici {
+            padding: 80px 20px;
+            background: #0a0a0a;
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        .stat h3 {
+            font-size: 52px;
+            background: linear-gradient(90deg, #00ff88, #00cc66);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .stat p {
+            color: #aaaaaa;
+            font-size: 16px;
+        }
+
+        /* CONTACT */
+        .contact {
+            padding: 80px 20px;
+            text-align: center;
+            background-color: #050505;
+        }
+
+        .contact h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #00ff88;
+        }
+
+        .contact p {
+            color: #aaaaaa;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        /* ANIMATII */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particles"></canvas>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Salut! Sunt Mihnea 👋</h1>
+        <p>Ajut afacerile să crească online prin site-uri moderne și automatizări cu Inteligență Artificială.</p>
+        <a href="mailto:email@gmail.com" class="btn">Hai să colaborăm</a>
+    </section>
+
+    <!-- SERVICII -->
+    <section class="servicii">
+        <h2>Ce ofer</h2>
+        <div class="carduri">
+            <div class="card">
+                <div class="icon">🌐</div>
+                <h3>Site-uri Web</h3>
+                <p>Design modern și profesional adaptat afacerii tale.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🤖</div>
+                <h3>Automatizări AI</h3>
+                <p>Soluții inteligente care îți economisesc timp și bani.</p>
+            </div>
+            <div class="card">
+                <div class="icon">📈</div>
+                <h3>Creștere Online</h3>
+                <p>Strategii digitale pentru mai mulți clienți și vizibilitate.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESPRE MINE -->
+    <section class="despre">
+        <div class="despre-text">
+            <h2>Despre mine</h2>
+            <p>Mă numesc Mihnea, am <span>22 de ani</span> și sunt din <span>Brașov</span>. Studiez Ingineria Mecanică în <span>anul 4</span> la <span>Universitatea Transilvania din Brașov</span>, însă am înțeles devreme că <span>viitorul aparține celor care stăpânesc tehnologia digitală</span> — nu doar cei care o folosesc, ci cei care o construiesc.</p>
+            <p>De aceea am ales să îmi dezvolt abilități în <span>web design modern și automatizări cu Inteligență Artificială</span>. Combin gândirea analitică a unui inginer cu creativitatea unui designer digital pentru a livra soluții care <span>chiar funcționează</span> — site-uri rapide, profesionale și sisteme AI care îți economisesc timp și bani.</p>
+            <p>Nu vând promisiuni. Livrez <span>rezultate concrete</span> pentru oameni și afaceri care vor să crească online.</p>
+        </div>
+        <div>
+            <div class="despre-card" style="margin-bottom: 20px;">
+                <div class="icon">🎓</div>
+                <h3>Student Inginer</h3>
+                <p>Inginerie Mecanică, Anul 4<br>Universitatea Transilvania</p>
+            </div>
+            <div class="despre-card">
+                <div class="icon">💡</div>
+                <h3>Pasionat de Tech</h3>
+                <p>AI, Web Design & Automatizări</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATISTICI -->
+    <section class="statistici">
+        <div class="stat">
+            <h3>10+</h3>
+            <p>Clienți mulțumiți</p>
+        </div>
+        <div class="stat">
+            <h3>20+</h3>
+            <p>Proiecte finalizate</p>
+        </div>
+        <div class="stat">
+            <h3>100%</h3>
+            <p>Satisfacție garantată</p>
+        </div>
+        <div class="stat">
+            <h3>24/7</h3>
+            <p>Suport clienți</p>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact">
+        <h2>Contact</h2>
+        <p>📧 email@gmail.com</p>
+        <p>📱 07xx xxx xxx</p>
+        <br>
+        <a href="mailto:email@gmail.com" class="btn">Trimite-mi un email</a>
+    </section>
+
+    <script>
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        const particule = [];
+        const numar = 100;
+
+        for (let i = 0; i < numar; i++) {
+            particule.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                raza: Math.random() * 2 + 1,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5,
+                opacitate: Math.random() * 0.5 + 0.2
+            });
+        }
+
+        function deseneaza() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particule.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.raza, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(0, 255, 136, ${p.opacitate})`;
+                ctx.fill();
+
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+            });
+
+            for (let i = 0; i < particule.length; i++) {
+                for (let j = i + 1; j < particule.length; j++) {
+                    const dx = particule[i].x - particule[j].x;
+                    const dy = particule[i].y - particule[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 100) {
+                        ctx.beginPath();
+                        ctx.moveTo(particule[i].x, particule[i].y);
+                        ctx.lineTo(particule[j].x, particule[j].y);
+                        ctx.strokeStyle = `rgba(0, 255, 136, ${0.1 * (1 - dist / 100)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(deseneaza);
+        }
+
+        deseneaza();
+    </script>
+
+</body>
+</html>
